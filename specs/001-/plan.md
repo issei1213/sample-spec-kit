@@ -1,97 +1,97 @@
-# Implementation Plan: バドミントン大会運営システム
+# 実装計画書: バドミントン大会運営システム
 
-**Branch**: `001-` | **Date**: 2025-09-07 | **Spec**: [spec.md](spec.md)
-**Input**: Feature specification from `/specs/001-/spec.md`
+**ブランチ**: `001-` | **日付**: 2025-09-07 | **仕様書**: [spec.md](spec.md)
+**入力**: `/specs/001-/spec.md` からの機能仕様書
 
-## Execution Flow (/plan command scope)
+## 実行フロー (/plan コマンドの範囲)
 ```
-1. Load feature spec from Input path
-   → If not found: ERROR "No feature spec at {path}"
-2. Fill Technical Context (scan for NEEDS CLARIFICATION)
-   → Detect Project Type from context (web=frontend+backend, mobile=app+api)
-   → Set Structure Decision based on project type
-3. Evaluate Constitution Check section below
-   → If violations exist: Document in Complexity Tracking
-   → If no justification possible: ERROR "Simplify approach first"
-   → Update Progress Tracking: Initial Constitution Check
-4. Execute Phase 0 → research.md
-   → If NEEDS CLARIFICATION remain: ERROR "Resolve unknowns"
-5. Execute Phase 1 → contracts, data-model.md, quickstart.md, agent-specific template file (e.g., `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, or `GEMINI.md` for Gemini CLI).
-6. Re-evaluate Constitution Check section
-   → If new violations: Refactor design, return to Phase 1
-   → Update Progress Tracking: Post-Design Constitution Check
-7. Plan Phase 2 → Describe task generation approach (DO NOT create tasks.md)
-8. STOP - Ready for /tasks command
+1. 入力パスから機能仕様書を読み込み
+   → 見つからない場合: エラー "仕様書が見つかりません {path}"
+2. 技術コンテキストを記入 (要明確化項目をスキャン)
+   → コンテキストからプロジェクトタイプを検出 (web=フロントエンド+バックエンド, mobile=アプリ+API)
+   → プロジェクトタイプに基づいて構造決定を設定
+3. 以下の憲法チェックセクションを評価
+   → 違反が存在する場合: 複雑性追跡に文書化
+   → 正当化不可能な場合: エラー "まずアプローチを簡素化してください"
+   → 進捗追跡を更新: 初期憲法チェック
+4. フェーズ0実行 → research.md
+   → 要明確化項目が残っている場合: エラー "不明点を解決してください"
+5. フェーズ1実行 → contracts, data-model.md, quickstart.md, エージェント固有テンプレートファイル (例: Claude CodeのCLAUDE.md, GitHub CopilotのCopilot-instructions.md, Gemini CLIのGEMINI.md)
+6. 憲法チェックセクションを再評価
+   → 新しい違反がある場合: 設計をリファクタリングし、フェーズ1に戻る
+   → 進捗追跡を更新: 設計後憲法チェック
+7. フェーズ2を計画 → タスク生成アプローチを説明 (tasks.mdは作成しない)
+8. 停止 - /tasks コマンドの準備完了
 ```
 
-**IMPORTANT**: The /plan command STOPS at step 7. Phases 2-4 are executed by other commands:
-- Phase 2: /tasks command creates tasks.md
-- Phase 3-4: Implementation execution (manual or via tools)
+**重要**: /plan コマンドはステップ7で停止します。フェーズ2-4は他のコマンドで実行されます:
+- フェーズ2: /tasks コマンドが tasks.md を作成
+- フェーズ3-4: 実装実行 (手動またはツール経由)
 
-## Summary
+## 概要
 バドミントン大会運営システム - プレイヤー参加申込、トーナメント自動生成、試合進行管理、リアルタイム進捗確認機能を提供。技術スタック: Vite + React + TypeScript + TailwindCSS (フロントエンド), Convex (データベース), pnpm (パッケージマネージャー)。
 
-## Technical Context
-**Language/Version**: TypeScript 5.0+, Node.js 18+  
-**Primary Dependencies**: React 18, Vite 4+, TailwindCSS 3, Convex  
-**Storage**: Convex (リアルタイムデータベース)  
-**Testing**: Vitest, React Testing Library  
-**Target Platform**: Webアプリケーション (モダンブラウザ対応)
-**Project Type**: web (フロントエンド重点 + Convex バックエンド)  
-**Performance Goals**: リアルタイム更新 (<1秒), 同時アクセス 100ユーザー  
-**Constraints**: 最小限ライブラリ使用, モバイル対応レスポンシブデザイン  
-**Scale/Scope**: 大会参加者 100名程度, 同時進行試合 10試合程度
-**Package Manager**: pnpm
+## 技術コンテキスト
+**言語/バージョン**: TypeScript 5.0+, Node.js 18+  
+**主要依存関係**: React 18, Vite 4+, TailwindCSS 3, Convex  
+**ストレージ**: Convex (リアルタイムデータベース)  
+**テスト**: Vitest, React Testing Library  
+**対象プラットフォーム**: Webアプリケーション (モダンブラウザ対応)
+**プロジェクトタイプ**: web (フロントエンド重点 + Convex バックエンド)  
+**パフォーマンス目標**: リアルタイム更新 (<1秒), 同時アクセス 100ユーザー  
+**制約**: 最小限ライブラリ使用, モバイル対応レスポンシブデザイン  
+**規模/範囲**: 大会参加者 100名程度, 同時進行試合 10試合程度
+**パッケージマネージャー**: pnpm
 
-## Constitution Check
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+## 憲法チェック
+*ゲート: フェーズ0研究前に通過必須。フェーズ1設計後に再チェック。*
 
-**Simplicity**:
-- Projects: 1 (Webアプリ + Convex)
-- Using framework directly? Yes (React, Convex直接使用)
-- Single data model? Yes (Convex単一スキーマ)
-- Avoiding patterns? Yes (複雑なパターンは回避)
+**シンプリシティ**:
+- プロジェクト数: 1 (Webアプリ + Convex)
+- フレームワーク直接使用: はい (React, Convex直接使用)
+- 単一データモデル: はい (Convex単一スキーマ)
+- パターン回避: はい (複雑なパターンは回避)
 
-**Architecture**:
-- EVERY feature as library? Yes (コンポーネントライブラリ化)
-- Libraries listed: tournament-lib (トーナメント管理), schedule-lib (スケジュール管理), player-lib (参加者管理)
-- CLI per library: N/A (Web アプリケーション)
-- Library docs: llms.txt format planned? Yes
+**アーキテクチャ**:
+- 全機能をライブラリ化: はい (コンポーネントライブラリ化)
+- ライブラリ一覧: tournament-lib (トーナメント管理), schedule-lib (スケジュール管理), player-lib (参加者管理)
+- ライブラリ毎のCLI: 該当なし (Web アプリケーション)
+- ライブラリドキュメント: llms.txt形式で計画 はい
 
-**Testing (NON-NEGOTIABLE)**:
-- RED-GREEN-Refactor cycle enforced? Yes
-- Git commits show tests before implementation? Yes
-- Order: Contract→Integration→E2E→Unit strictly followed? Yes
-- Real dependencies used? Yes (Convex実データベース)
-- Integration tests for: new libraries, contract changes, shared schemas? Yes
-- FORBIDDEN: Implementation before test, skipping RED phase
+**テスト (交渉不可)**:
+- RED-GREEN-Refactorサイクル実施: はい
+- Gitコミットでテスト先行を表示: はい
+- 順序: Contract→Integration→E2E→Unit 厳格遵守: はい
+- 実際の依存関係使用: はい (Convex実データベース)
+- 統合テスト対象: 新ライブラリ, 契約変更, 共有スキーマ: はい
+- 禁止事項: テスト前の実装, REDフェーズのスキップ
 
-**Observability**:
-- Structured logging included? Yes (console.log structure)
-- Frontend logs → backend? Yes (Convex functions)
-- Error context sufficient? Yes
+**観測可能性**:
+- 構造化ログ含む: はい (console.log構造)
+- フロントエンドログ → バックエンド: はい (Convex functions)
+- エラーコンテキスト充分: はい
 
-**Versioning**:
-- Version number assigned? 1.0.0
-- BUILD increments on every change? Yes
-- Breaking changes handled? Yes
+**バージョン管理**:
+- バージョン番号割当: 1.0.0
+- 変更毎にBUILD増分: はい
+- 破壊的変更対応: はい
 
-## Project Structure
+## プロジェクト構造
 
-### Documentation (this feature)
+### ドキュメント (この機能)
 ```
 specs/001-/
-├── plan.md              # This file (/plan command output)
-├── research.md          # Phase 0 output (/plan command)
-├── data-model.md        # Phase 1 output (/plan command)
-├── quickstart.md        # Phase 1 output (/plan command)
-├── contracts/           # Phase 1 output (/plan command)
-└── tasks.md             # Phase 2 output (/tasks command - NOT created by /plan)
+├── plan.md              # このファイル (/plan コマンド出力)
+├── research.md          # フェーズ0出力 (/plan コマンド)
+├── data-model.md        # フェーズ1出力 (/plan コマンド)
+├── quickstart.md        # フェーズ1出力 (/plan コマンド)
+├── contracts/           # フェーズ1出力 (/plan コマンド)
+└── tasks.md             # フェーズ2出力 (/tasks コマンド - /planでは作成されない)
 ```
 
-### Source Code (repository root)
+### ソースコード (リポジトリルート)
 ```
-# Web application structure
+# Webアプリケーション構造
 src/
 ├── components/          # Reactコンポーネント
 ├── pages/              # ページコンポーネント
@@ -111,9 +111,9 @@ tests/
 └── unit/              # ユニットテスト
 ```
 
-**Structure Decision**: Web application (Option 2 variation - React frontend + Convex backend)
+**構造決定**: Webアプリケーション (オプション2変形 - Reactフロントエンド + Convexバックエンド)
 
-## Phase 0: Outline & Research
+## フェーズ0: 概要と研究
 
 必要な研究項目:
 1. Convex実装パターンとベストプラクティス
@@ -122,80 +122,80 @@ tests/
 4. React + TypeScript + TailwindCSSの最適な構成
 5. pnpmワークスペース設定（必要に応じて）
 
-**Output**: research.md with all NEEDS CLARIFICATION resolved
+**出力**: 全ての要明確化項目を解決したresearch.md
 
-## Phase 1: Design & Contracts
-*Prerequisites: research.md complete*
+## フェーズ1: 設計と契約
+*前提条件: research.md完了*
 
-1. **Extract entities from feature spec** → `data-model.md`:
+1. **機能仕様からエンティティ抽出** → `data-model.md`:
    - Tournament (大会), Player (参加者), Match (試合), Schedule (スケジュール)
    - Convexスキーマ形式で定義
    - リレーションシップとvalidation rules
 
-2. **Generate API contracts** (Convex functions):
+2. **API契約生成** (Convex functions):
    - 参加者登録: registerPlayer
    - トーナメント作成: generateTournament
    - 試合結果入力: updateMatchResult
    - 進捗確認: getTournamentStatus
-   - Output: `/contracts/convex-functions.md`
+   - 出力: `/contracts/convex-functions.md`
 
-3. **Generate contract tests**:
+3. **契約テスト生成**:
    - Convex関数の入出力テスト
    - 各機能要件に対応するテストケース
 
-4. **Extract test scenarios**:
+4. **テストシナリオ抽出**:
    - ユーザーストーリーからE2Eテストシナリオ生成
    - quickstart.mdで動作確認手順
 
-5. **Update CLAUDE.md**: 
+5. **CLAUDE.md更新**: 
    - プロジェクト情報、技術スタック、最近の変更を記録
 
-**Output**: data-model.md, /contracts/*, failing tests, quickstart.md, CLAUDE.md
+**出力**: data-model.md, /contracts/*, 失敗テスト, quickstart.md, CLAUDE.md
 
-## Phase 2: Task Planning Approach
-*This section describes what the /tasks command will do - DO NOT execute during /plan*
+## フェーズ2: タスク計画アプローチ
+*このセクションは/tasksコマンドで実行される内容を説明 - /plan中は実行しない*
 
-**Task Generation Strategy**:
+**タスク生成戦略**:
 - Convex schema定義タスク
 - React コンポーネント作成タスク (参加申込、トーナメント表示、進捗確認)
 - Convex functions実装タスク
 - 統合テスト作成・実行タスク
 - E2Eテスト作成・実行タスク
 
-**Ordering Strategy**:
+**順序戦略**:
 - 1. Convex schema & functions (コントラクトテスト付き)
 - 2. Core componentsライブラリ (ユニットテスト付き)
 - 3. Pages & routing (統合テスト付き)
 - 4. E2Eテストシナリオ実装
 
-**Estimated Output**: 20-25 numbered, ordered tasks in tasks.md
+**予想出力**: tasks.mdに20-25個の番号付き順序タスク
 
-## Phase 3+: Future Implementation
-*These phases are beyond the scope of the /plan command*
+## フェーズ3+: 今後の実装
+*これらのフェーズは/planコマンドの範囲外*
 
-**Phase 3**: Task execution (/tasks command creates tasks.md)  
-**Phase 4**: Implementation (execute tasks.md following constitutional principles)  
-**Phase 5**: Validation (run tests, execute quickstart.md, performance validation)
+**フェーズ3**: タスク実行 (/tasksコマンドがtasks.mdを作成)  
+**フェーズ4**: 実装 (憲法原則に従ってtasks.mdを実行)  
+**フェーズ5**: 検証 (テスト実行、quickstart.md実行、パフォーマンス検証)
 
-## Complexity Tracking
+## 複雑性追跡
 *憲法チェックで違反がないため、この項目は空*
 
-## Progress Tracking
-*This checklist is updated during execution flow*
+## 進捗追跡
+*このチェックリストは実行フロー中に更新される*
 
-**Phase Status**:
-- [x] Phase 0: Research complete (/plan command)
-- [x] Phase 1: Design complete (/plan command)
-- [x] Phase 2: Task planning complete (/plan command - describe approach only)
-- [ ] Phase 3: Tasks generated (/tasks command)
-- [ ] Phase 4: Implementation complete
-- [ ] Phase 5: Validation passed
+**フェーズ状況**:
+- [x] フェーズ0: 研究完了 (/planコマンド)
+- [x] フェーズ1: 設計完了 (/planコマンド)
+- [x] フェーズ2: タスク計画完了 (/planコマンド - アプローチ説明のみ)
+- [ ] フェーズ3: タスク生成 (/tasksコマンド)
+- [ ] フェーズ4: 実装完了
+- [ ] フェーズ5: 検証通過
 
-**Gate Status**:
-- [x] Initial Constitution Check: PASS
-- [x] Post-Design Constitution Check: PASS
-- [x] All NEEDS CLARIFICATION resolved
-- [x] Complexity deviations documented (None required)
+**ゲート状況**:
+- [x] 初期憲法チェック: 通過
+- [x] 設計後憲法チェック: 通過
+- [x] 全要明確化項目解決済み
+- [x] 複雑性逸脱文書化 (不要)
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*憲法v2.1.1に基づく - `/memory/constitution.md`参照*
