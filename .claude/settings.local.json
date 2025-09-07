@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scripts/create-new-feature.sh:*)",
+      "Bash(chmod:*)",
+      "Bash(scripts/setup-plan.sh:*)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

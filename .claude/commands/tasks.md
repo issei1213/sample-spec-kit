@@ -1,59 +1,64 @@
+計画を実行可能なタスクに分解します。
 
-Break down the plan into executable tasks.
+これは Spec-Driven Development（仕様駆動開発）ライフサイクルの第 3 ステップです。
 
-This is the third step in the Spec-Driven Development lifecycle.
+引数として提供されたコンテキストに基づいて、以下を実行してください：
 
-Given the context provided as an argument, do this:
+1. リポジトリルートから `scripts/check-task-prerequisites.sh --json` を実行し、FEATURE_DIR と AVAILABLE_DOCS リストを解析します。すべてのパスは絶対パスである必要があります。
+2. 利用可能な設計ドキュメントを読み込み、分析します：
 
-1. Run `scripts/check-task-prerequisites.sh --json` from repo root and parse FEATURE_DIR and AVAILABLE_DOCS list. All paths must be absolute.
-2. Load and analyze available design documents:
-   - Always read plan.md for tech stack and libraries
-   - IF EXISTS: Read data-model.md for entities
-   - IF EXISTS: Read contracts/ for API endpoints  
-   - IF EXISTS: Read research.md for technical decisions
-   - IF EXISTS: Read quickstart.md for test scenarios
-   
-   Note: Not all projects have all documents. For example:
-   - CLI tools might not have contracts/
-   - Simple libraries might not need data-model.md
-   - Generate tasks based on what's available
+   - 技術スタックとライブラリについて常に plan.md を読む
+   - 存在する場合：エンティティについて data-model.md を読む
+   - 存在する場合：API エンドポイントについて contracts/を読む
+   - 存在する場合：技術的決定について research.md を読む
+   - 存在する場合：テストシナリオについて quickstart.md を読む
 
-3. Generate tasks following the template:
-   - Use `/templates/tasks-template.md` as the base
-   - Replace example tasks with actual tasks based on:
-     * **Setup tasks**: Project init, dependencies, linting
-     * **Test tasks [P]**: One per contract, one per integration scenario
-     * **Core tasks**: One per entity, service, CLI command, endpoint
-     * **Integration tasks**: DB connections, middleware, logging
-     * **Polish tasks [P]**: Unit tests, performance, docs
+   注意：すべてのプロジェクトがすべてのドキュメントを持つわけではありません。例えば：
 
-4. Task generation rules:
-   - Each contract file → contract test task marked [P]
-   - Each entity in data-model → model creation task marked [P]
-   - Each endpoint → implementation task (not parallel if shared files)
-   - Each user story → integration test marked [P]
-   - Different files = can be parallel [P]
-   - Same file = sequential (no [P])
+   - CLI ツールは contracts/を持たない可能性があります
+   - シンプルなライブラリは data-model.md を必要としない可能性があります
+   - 利用可能なものに基づいてタスクを生成します
 
-5. Order tasks by dependencies:
-   - Setup before everything
-   - Tests before implementation (TDD)
-   - Models before services
-   - Services before endpoints
-   - Core before integration
-   - Everything before polish
+3. テンプレートに従ってタスクを生成します：
 
-6. Include parallel execution examples:
-   - Group [P] tasks that can run together
-   - Show actual Task agent commands
+   - `/templates/tasks-template.md` をベースとして使用
+   - サンプルタスクを以下に基づく実際のタスクで置き換える：
+     - **セットアップタスク**: プロジェクト初期化、依存関係、リンティング
+     - **テストタスク [P]**: 契約ごとに 1 つ、統合シナリオごとに 1 つ
+     - **コアタスク**: エンティティ、サービス、CLI コマンド、エンドポイントごとに 1 つ
+     - **統合タスク**: DB 接続、ミドルウェア、ログ
+     - **仕上げタスク [P]**: ユニットテスト、パフォーマンス、ドキュメント
 
-7. Create FEATURE_DIR/tasks.md with:
-   - Correct feature name from implementation plan
-   - Numbered tasks (T001, T002, etc.)
-   - Clear file paths for each task
-   - Dependency notes
-   - Parallel execution guidance
+4. タスク生成ルール：
 
-Context for task generation: $ARGUMENTS
+   - 各契約ファイル → [P]マーク付きの契約テストタスク
+   - データモデル内の各エンティティ → [P]マーク付きのモデル作成タスク
+   - 各エンドポイント → 実装タスク（共有ファイルの場合は並列不可）
+   - 各ユーザーストーリー → [P]マーク付きの統合テスト
+   - 異なるファイル = 並列可能 [P]
+   - 同じファイル = 順次実行（[P]なし）
 
-The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
+5. 依存関係によってタスクを順序付け：
+
+   - すべての前にセットアップ
+   - 実装の前にテスト（TDD）
+   - サービスの前にモデル
+   - エンドポイントの前にサービス
+   - 統合の前にコア
+   - 仕上げの前にすべて
+
+6. 並列実行例を含める：
+
+   - 一緒に実行できる[P]タスクをグループ化
+   - 実際の Task エージェントコマンドを表示
+
+7. FEATURE_DIR/tasks.md を作成し、以下を含める：
+   - 実装計画からの正しい機能名
+   - 番号付きタスク（T001、T002 など）
+   - 各タスクの明確なファイルパス
+   - 依存関係の注記
+   - 並列実行ガイダンス
+
+タスク生成のコンテキスト：$ARGUMENTS
+
+tasks.md は即座に実行可能である必要があります - 各タスクは追加のコンテキストなしで LLM が完了できるほど具体的である必要があります。

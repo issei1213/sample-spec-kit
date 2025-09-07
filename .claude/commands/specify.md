@@ -1,13 +1,12 @@
+仕様とフィーチャーブランチを作成して新しい機能を開始します。
 
-Start a new feature by creating a specification and feature branch.
+これは Spec-Driven Development（仕様駆動開発）ライフサイクルの第 1 ステップです。
 
-This is the first step in the Spec-Driven Development lifecycle.
+引数として提供された機能説明に基づいて、以下を実行してください：
 
-Given the feature description provided as an argument, do this:
+1. リポジトリルートから `scripts/create-new-feature.sh --json "$ARGUMENTS"` スクリプトを実行し、BRANCH_NAME と SPEC_FILE の JSON 出力を解析します。すべてのファイルパスは絶対パスである必要があります。
+2. `templates/spec-template.md` を読み込み、必要なセクションを理解します。
+3. テンプレート構造を使用して SPEC_FILE に仕様を書き込み、セクションの順序と見出しを保持しながら、プレースホルダーを機能説明（引数）から導出された具体的な詳細で置き換えます。
+4. ブランチ名、仕様ファイルパス、次のフェーズの準備完了を含む完了報告を行います。
 
-1. Run the script `scripts/create-new-feature.sh --json "$ARGUMENTS"` from repo root and parse its JSON output for BRANCH_NAME and SPEC_FILE. All file paths must be absolute.
-2. Load `templates/spec-template.md` to understand required sections.
-3. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
-4. Report completion with branch name, spec file path, and readiness for the next phase.
-
-Note: The script creates and checks out the new branch and initializes the spec file before writing.
+注意：スクリプトは書き込み前に新しいブランチを作成してチェックアウトし、仕様ファイルを初期化します。
